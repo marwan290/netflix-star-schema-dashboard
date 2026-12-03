@@ -132,8 +132,8 @@ Genre/country × type matrices, movie runtime & TV season distributions, release
 ### 1. Clone & install
 
 ```bash
-git clone <your-repo-url>
-cd netflix-dashboard   # or your folder name
+git clone https://github.com/marwan290/netflix-star-schema-dashboard.git
+cd netflix-star-schema-dashboard
 python -m pip install -r requirements.txt
 ```
 
