@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Movie analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "46a07262-6dbe-4e48-b7ba-0d43d4c7046c"
+  }
+}

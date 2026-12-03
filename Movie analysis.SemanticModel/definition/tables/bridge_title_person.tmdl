@@ -1,0 +1,45 @@
+table bridge_title_person
+	lineageTag: aeab0048-8b9f-593a-a856-8942a1713da9
+
+	column show_id
+		dataType: string
+		isHidden
+		lineageTag: 83aea1a0-dbac-5514-85d9-3d1aa6e49867
+		summarizeBy: none
+		sourceColumn: show_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column person_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65d4fc8c-65e9-55d3-8149-348f50c06bf1
+		summarizeBy: none
+		sourceColumn: person_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: bcdf1910-bd5f-58dd-bbf9-c0783a901b6d
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_title_person = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "bridge_title_person.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"show_id", type text}, {"person_id", Int64.Type}, {"role", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

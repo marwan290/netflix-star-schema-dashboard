@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1284.9165769095284,
+            "y": 350.09562531874462
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "55f38214-a10b-5115-89b7-8e6ccc9695bd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 808.20684459435586,
+            "y": 159.70370596008479
+          },
+          "nodeIndex": "bridge_title_country",
+          "nodeLineageTag": "1b200614-7caa-5ee7-af01-4911a0be83e7",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 860.550308418267,
+            "y": 644.03119735252369
+          },
+          "nodeIndex": "bridge_title_genre",
+          "nodeLineageTag": "4464a931-bead-5768-be97-5c71d403b115",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 292.09693530756294,
+            "y": 584.80337515782014
+          },
+          "nodeIndex": "bridge_title_person",
+          "nodeLineageTag": "aeab0048-8b9f-593a-a856-8942a1713da9",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 576.59348651455139,
+            "y": -50
+          },
+          "nodeIndex": "dim_country",
+          "nodeLineageTag": "dc42654a-d3fd-5b9b-a42d-c3f7a4dccc92",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 292.15822201267792,
+            "y": 94.9330829143023
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "3ba7afbc-ef19-5215-80f0-f8ab6e9af93f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1050.9165769095282,
+            "y": 822.19125063748936
+          },
+          "nodeIndex": "dim_genre",
+          "nodeLineageTag": "374d47a8-c25c-52a9-a8da-7d7834ea1dbc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 786.94591171420973
+          },
+          "nodeIndex": "dim_person",
+          "nodeLineageTag": "44a1fa51-deb9-5d30-91d3-6606630c0122",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 576.34028523896654,
+            "y": 313.95646815720534
+          },
+          "nodeIndex": "fact_titles",
+          "nodeLineageTag": "48541404-1b30-5eee-8397-457fd969d86f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,36 @@
+table dim_genre
+	lineageTag: 374d47a8-c25c-52a9-a8da-7d7834ea1dbc
+
+	column genre_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b8824d3-c452-5af7-8b02-50a4750f8be1
+		summarizeBy: none
+		sourceColumn: genre_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre_name
+		dataType: string
+		lineageTag: e951a57c-e296-5ea9-91e0-86f9e18cb21e
+		summarizeBy: none
+		sourceColumn: genre_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_genre = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "dim_genre.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"genre_id", Int64.Type}, {"genre_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

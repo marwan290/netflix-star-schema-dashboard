@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Movie analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8d5d9cea-6868-45f8-9509-f866c7450c92"
+  }
+}

@@ -1,0 +1,38 @@
+table bridge_title_country
+	isHidden
+	lineageTag: 1b200614-7caa-5ee7-af01-4911a0be83e7
+
+	column show_id
+		dataType: string
+		isHidden
+		lineageTag: b83aa7ef-0637-5799-aba3-957207a50160
+		summarizeBy: none
+		sourceColumn: show_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6937df78-0743-5d12-8890-6292bbd01956
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_title_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "bridge_title_country.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"show_id", type text}, {"country_id", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

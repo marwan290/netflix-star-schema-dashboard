@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Testing / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Editors / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets / credentials
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Local archives / dumps (keep source CSVs and powerbi_data)
+*.zip
+*.7z
+*.rar
+archive*/
+
+# Power BI local machine state (keep model + report definitions)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Optional local screenshots scratch (committed assets live under docs/images/)
+.tmp/
+*.pbix.bak

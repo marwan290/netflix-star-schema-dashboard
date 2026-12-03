@@ -1,0 +1,7 @@
+expression DataFolder = "E:\Netfix Dashboard\powerbi_data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6af3882d-bf55-575b-90f0-61bfabeac023
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

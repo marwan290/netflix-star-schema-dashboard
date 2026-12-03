@@ -1,0 +1,204 @@
+table fact_titles
+	lineageTag: 48541404-1b30-5eee-8397-457fd969d86f
+
+	column show_id
+		dataType: string
+		lineageTag: ee4e0372-2f15-5892-88ee-01379ade1717
+		summarizeBy: none
+		sourceColumn: show_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: ebf7da69-26ae-512a-9ed8-41fa653ada37
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 650c5000-6a71-5b6f-babc-f091ae203fbe
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: string
+		lineageTag: 0048b393-2cbf-5537-b847-6db2229c148e
+		summarizeBy: none
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 92fc46a7-384f-5254-9e41-75fefe9c4e0b
+		summarizeBy: none
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_added
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5d10d800-dc9a-54c3-98dd-012dde7a0016
+		summarizeBy: none
+		sourceColumn: date_added
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column duration_value
+		dataType: int64
+		formatString: 0
+		lineageTag: c308efeb-df33-5004-9f46-969db70bff4d
+		summarizeBy: none
+		sourceColumn: duration_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_unit
+		dataType: string
+		lineageTag: e0ccd4ac-f894-5a11-9277-a2f7bdb35936
+		summarizeBy: none
+		sourceColumn: duration_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column years_to_add
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c918dd3-db0c-5673-8619-300f4eaf5ad0
+		summarizeBy: none
+		sourceColumn: years_to_add
+
+		annotation SummarizationSetBy = Automatic
+
+	column content_freshness
+		dataType: string
+		lineageTag: ad3f5107-1b41-55ef-ba19-58e318d51aac
+		summarizeBy: none
+		sourceColumn: content_freshness
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 72e87f37-1d5d-55d3-837d-37b1460686f2
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column movie_runtime_bucket =
+			VAR v = fact_titles[duration_value]
+			RETURN
+			    IF (
+			        fact_titles[type] <> "Movie",
+			        BLANK (),
+			        SWITCH (
+			            TRUE (),
+			            ISBLANK ( v ), "Unknown",
+			            v < 60, "< 60 min",
+			            v < 90, "60-89 min",
+			            v < 120, "90-119 min",
+			            v < 150, "120-149 min",
+			            "150+ min"
+			        )
+			)
+		dataType: string
+		lineageTag: 81779d46-b9d5-535f-9254-7542df1b1745
+		summarizeBy: none
+		sortByColumn: movie_runtime_bucket_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column tv_seasons_bucket =
+			VAR v = fact_titles[duration_value]
+			RETURN
+			    IF (
+			        fact_titles[type] <> "TV Show",
+			        BLANK (),
+			        SWITCH (
+			            TRUE (),
+			            ISBLANK ( v ), "Unknown",
+			            v = 1, "1 Season",
+			            v <= 3, "2-3 Seasons",
+			            v <= 5, "4-5 Seasons",
+			            "6+ Seasons"
+			        )
+			)
+		dataType: string
+		lineageTag: cace19c1-e407-5a9b-9b87-247b97a6dc05
+		summarizeBy: none
+		sortByColumn: tv_seasons_bucket_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column movie_runtime_bucket_sort =
+			VAR v = fact_titles[duration_value]
+			RETURN
+			    IF (
+			        fact_titles[type] <> "Movie",
+			        99,
+			        SWITCH (
+			            TRUE (),
+			            ISBLANK ( v ), 99,
+			            v < 60, 1,
+			            v < 90, 2,
+			            v < 120, 3,
+			            v < 150, 4,
+			            5
+			        )
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a9c90a6-7268-556a-adc3-257dae142ffa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column tv_seasons_bucket_sort =
+			VAR v = fact_titles[duration_value]
+			RETURN
+			    IF (
+			        fact_titles[type] <> "TV Show",
+			        99,
+			        SWITCH (
+			            TRUE (),
+			            ISBLANK ( v ), 99,
+			            v = 1, 1,
+			            v <= 3, 2,
+			            v <= 5, 3,
+			            4
+			        )
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79dc6b8b-7a43-57db-8ceb-33ffc5c7247a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_titles = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "fact_titles.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"show_id", type text}, {"type", type text}, {"title", type text}, {"rating", type text}, {"release_year", Int64.Type}, {"date_added", type date}, {"duration_value", Int64.Type}, {"duration_unit", type text}, {"years_to_add", Int64.Type}, {"content_freshness", type text}, {"description", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

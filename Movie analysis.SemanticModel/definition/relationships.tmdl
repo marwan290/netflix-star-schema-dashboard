@@ -1,0 +1,32 @@
+relationship a62ad78b-7b79-58bc-8f7d-6db818c33fee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_titles.date_added
+	toColumn: dim_date.date
+
+relationship 7befbfce-98b5-50eb-a2ed-0db20000be9b
+	fromColumn: bridge_title_country.country_id
+	toColumn: dim_country.country_id
+
+relationship b319359c-1e05-5e09-8546-147de30a7142
+	fromColumn: bridge_title_genre.genre_id
+	toColumn: dim_genre.genre_id
+
+relationship a4745e98-aec4-5f44-91fa-cfcacb674ff0
+	fromColumn: bridge_title_person.person_id
+	toColumn: dim_person.person_id
+
+relationship 843e63dc-3529-5d05-a1f4-8fc74a042716
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_title_country.show_id
+	toColumn: fact_titles.show_id
+
+relationship f06ee529-2f11-5d62-ab3e-890aeba66c64
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_title_genre.show_id
+	toColumn: fact_titles.show_id
+
+relationship d2f41d35-8da0-5ffa-99be-133166f0c85c
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_title_person.show_id
+	toColumn: fact_titles.show_id
+

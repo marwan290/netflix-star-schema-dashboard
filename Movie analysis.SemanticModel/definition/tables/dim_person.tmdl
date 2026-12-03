@@ -1,0 +1,36 @@
+table dim_person
+	lineageTag: 44a1fa51-deb9-5d30-91d3-6606630c0122
+
+	column person_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 21852c92-1033-5cd9-a5af-b60a822d388f
+		summarizeBy: none
+		sourceColumn: person_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column person_name
+		dataType: string
+		lineageTag: 0146c681-4185-5b2b-a682-b101125e337d
+		summarizeBy: none
+		sourceColumn: person_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_person = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "dim_person.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"person_id", Int64.Type}, {"person_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

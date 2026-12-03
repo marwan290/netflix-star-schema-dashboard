@@ -1,0 +1,149 @@
+table _Measures
+	lineageTag: 55f38214-a10b-5115-89b7-8e6ccc9695bd
+
+	/// Distinct titles - safe across multi-value genre/country bridges.
+	measure 'Total Titles' = DISTINCTCOUNT ( fact_titles[show_id] )
+		formatString: #,##0
+		displayFolder: 01 Volume & Mix
+		lineageTag: c0cf3609-d0e4-54aa-ac83-f70b2ebc65cc
+
+	measure 'Total Movies' =
+			CALCULATE (
+			    [Total Titles],
+			    fact_titles[type] = "Movie"
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Mix
+		lineageTag: 10b828b6-d58d-54fa-9e99-bb12051fa082
+
+	measure 'Total TV Shows' =
+			CALCULATE (
+			    [Total Titles],
+			    fact_titles[type] = "TV Show"
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Mix
+		lineageTag: d84fef0d-1adf-53b7-88c6-62f4f375871b
+
+	measure 'Movie Share %' = DIVIDE ( [Total Movies], [Total Titles] )
+		formatString: 0.0%
+		displayFolder: 01 Volume & Mix
+		lineageTag: 9ecfde97-72ca-52da-a15b-4cc4b48532f8
+
+	measure 'TV Show Share %' = DIVIDE ( [Total TV Shows], [Total Titles] )
+		formatString: 0.0%
+		displayFolder: 01 Volume & Mix
+		lineageTag: ac828bc9-2aae-5f39-896c-b698979f16bb
+
+	measure 'Titles Added YTD' =
+			CALCULATE (
+			    [Total Titles],
+			    DATESYTD ( dim_date[date] )
+			)
+		formatString: #,##0
+		displayFolder: 02 Trends & Time Intelligence
+		lineageTag: 1957f9ce-9f5a-53a3-a7c7-441d8419cd09
+
+	measure 'Titles Added PY' =
+			CALCULATE (
+			    [Total Titles],
+			    SAMEPERIODLASTYEAR ( dim_date[date] )
+			)
+		formatString: #,##0
+		displayFolder: 02 Trends & Time Intelligence
+		lineageTag: ba1aed29-e5e7-5d80-82e4-b50c0e0d6f5e
+
+	/// Safe DIVIDE handles blank/zero prior-year periods.
+	measure 'YoY Growth %' =
+			VAR CurrentPeriod = [Total Titles]
+			VAR PriorPeriod = [Titles Added PY]
+			RETURN
+			    DIVIDE ( CurrentPeriod - PriorPeriod, PriorPeriod )
+		formatString: 0.0%
+		displayFolder: 02 Trends & Time Intelligence
+		lineageTag: 11c20ab4-ac7d-5985-984e-569eb8a1502d
+
+	measure 'Avg Movie Duration (Min)' =
+			CALCULATE (
+			    AVERAGE ( fact_titles[duration_value] ),
+			    fact_titles[type] = "Movie",
+			    fact_titles[duration_unit] = "Minutes"
+			)
+		formatString: #,##0.0
+		displayFolder: 03 Duration & Freshness
+		lineageTag: 09a64729-ac29-587f-9e03-8d909d5f6120
+
+	measure 'Avg TV Show Seasons' =
+			CALCULATE (
+			    AVERAGE ( fact_titles[duration_value] ),
+			    fact_titles[type] = "TV Show",
+			    fact_titles[duration_unit] = "Seasons"
+			)
+		formatString: #,##0.00
+		displayFolder: 03 Duration & Freshness
+		lineageTag: 1a5a4c7c-df92-5710-866c-23a8761835ef
+
+	measure 'New Release Share %' =
+			DIVIDE (
+			    CALCULATE (
+			        [Total Titles],
+			        fact_titles[content_freshness] = "New Release"
+			    ),
+			    [Total Titles]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Duration & Freshness
+		lineageTag: 4a532e7e-8bad-5e2f-8b9e-111d3a0ad757
+
+	measure 'Avg Years to Add' = AVERAGE ( fact_titles[years_to_add] )
+		formatString: 0.00
+		displayFolder: 03 Duration & Freshness
+		lineageTag: a059f733-affa-520c-b894-4fc4c30f315c
+
+	measure 'Top Country Rank' =
+			IF (
+			    ISINSCOPE ( dim_country[country_name] ),
+			    RANKX (
+			        ALLSELECTED ( dim_country[country_name] ),
+			        [Total Titles],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: 04 Rankings
+		lineageTag: 78cb4f81-b85b-5968-999b-2836a2a06bb9
+
+	measure 'Top Genre Rank' =
+			IF (
+			    ISINSCOPE ( dim_genre[genre_name] ),
+			    RANKX (
+			        ALLSELECTED ( dim_genre[genre_name] ),
+			        [Total Titles],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: 04 Rankings
+		lineageTag: e5d4e431-82c4-531c-b391-7520787d3b0a
+
+	column Ignore
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52cd25ee-db3e-5b49-9006-b2ace974210a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ignore]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Ignore", 1 )
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,89 @@
+{
+  "name": "NetflixExecutiveDark",
+  "dataColors": [
+    "#E50914",
+    "#46D369",
+    "#F5C518",
+    "#54B9C5",
+    "#B0B0B0",
+    "#E87B35",
+    "#7B68EE",
+    "#F5F5F1"
+  ],
+  "background": "#0B0F14",
+  "foreground": "#F5F5F1",
+  "tableAccent": "#E50914",
+  "good": "#46D369",
+  "neutral": "#F5C518",
+  "bad": "#E50914",
+  "maximum": "#E50914",
+  "center": "#F5C518",
+  "minimum": "#54B9C5",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#F5F5F1"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#F5F5F1"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#F5F5F1"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#9AA4B2"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#151B23"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#243041"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B0F14"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
